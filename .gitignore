@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment files (secrets!) - never commit these
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output and test coverage
+dist/
+build/
+coverage/
+
+# Temporary uploads (used in a later phase)
+uploads/
+tmp/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
