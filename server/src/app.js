@@ -20,14 +20,31 @@ app.use(requestContext);
 app.use(helmet());
 
 // 2. CORS: only the frontend origin(s) from .env may call this API from a browser.
+// app.use(
+//   cors({
+//     origin: env.clientOrigins,
+//     methods: ['GET', 'POST'],
+//     exposedHeaders: ['X-Request-ID'],
+//     maxAge: 600, // browsers may cache the CORS preflight answer for 10 minutes
+//   })
+// );
+
 app.use(
   cors({
-    origin: env.clientOrigins,
-    methods: ['GET', 'POST'],
+    origin: (origin, callback) => {
+      if (!origin || env.clientOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error('Not allowed by CORS'));
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type'],
     exposedHeaders: ['X-Request-ID'],
-    maxAge: 600, // browsers may cache the CORS preflight answer for 10 minutes
+    maxAge: 600,
   })
 );
+
 
 // 3. Rate limit all /api requests. It sits before body parsing,
 //    so abusive clients are rejected cheaply.
