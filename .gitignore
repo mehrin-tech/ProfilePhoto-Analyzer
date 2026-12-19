@@ -4,7 +4,7 @@ node_modules/
 # Environment files (secrets!) - never commit these
 .env
 .env.*
-!.env.example
+
 
 # Logs
 *.log
