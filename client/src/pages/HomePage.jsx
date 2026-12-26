@@ -92,7 +92,11 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-6 text-ink-soft">
               Choose a clear photo you might use on your dating profile.
             </p>
+              <button onClick={handleReset}>
+  Reset
+</button>
           </div>
+
 
           <input
             ref={fileInputRef}
@@ -106,9 +110,7 @@ export default function HomePage() {
               event.currentTarget.value = '';
             }}
           />
-          <button onClick={handleReset}>
-  Reset
-</button>
+        
 
           {selectedFile && previewUrl ? (
             <ImagePreview
