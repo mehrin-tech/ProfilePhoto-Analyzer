@@ -52,11 +52,7 @@ export default function HomePage() {
       dispatch(analyzeProfilePhoto(selectedFile));
     }
   }
-  const handleReset = () => {
-  setSelectedFile(null);
-  setPreviewUrl(null);
-  setAnalysisResult(null);
-};
+ 
 
   return (
     <div className="mx-auto w-full max-w-6xl">
@@ -64,7 +60,7 @@ export default function HomePage() {
         <div>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-2 text-sm font-semibold text-brand-700 shadow-sm">
             <Sparkles size={16} aria-hidden="true" />
-            A thoughtful first impression starts here
+            A thoughtful first impression starts here hellooooooooo
           </div>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
             Find the Right Photo for Your Dating Profile
@@ -92,9 +88,7 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-6 text-ink-soft">
               Choose a clear photo you might use on your dating profile.
             </p>
-              <button onClick={handleReset}>
-  Reset
-</button>
+           
           </div>
 
 
