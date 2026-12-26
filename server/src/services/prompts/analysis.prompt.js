@@ -36,6 +36,52 @@ IMAGE SHARPNESS AND BLUR ASSESSMENT RULES:
 - backgroundAndComposition: uncluttered_and_well_framed=2,
   minor_distraction_or_framing_issue=1, distracting_background_or_poor_framing=0,
   cannot_assess=insufficient_evidence.
+  Analyze the supplied image only for profile-photo presentation quality.
+
+Evaluate exactly these five factors:
+
+1. faceVisibility (0–2)
+   
+   - 2: Face is clearly visible and sufficiently front-facing.
+   - 1: Face is partially visible, slightly obstructed, or not clearly positioned.
+   - 0: Face is not visible or extremely difficult to identify visually.
+
+2. lighting (0–2)
+   
+   - 2: Face is evenly lit with sufficient brightness.
+   - 1: Lighting is uneven, slightly dark, or slightly overexposed.
+   - 0: Very poor lighting makes facial features difficult to see.
+
+3. imageQuality (0–2)
+   
+   - 2: Image is sharp, clear, and has good resolution.
+   - 1: Image has noticeable blur, pixelation, or moderate quality issues.
+   - 0: Image is severely blurry, pixelated, or extremely low quality.
+
+4. expressionAndEyeVisibility (0–2)
+   
+   - 2: Eyes are clearly visible and expression is suitable for a profile photo.
+   - 1: Eyes or expression are partially unclear or visibility is limited.
+   - 0: Eyes are not visible or expression cannot be assessed.
+
+5. backgroundAndComposition (0–2)
+   
+   - 2: Background is clean and subject is well-centered with good framing.
+   - 1: Background or framing has minor distractions or composition issues.
+   - 0: Background is highly distracting or subject is poorly framed.
+
+Important rules:
+
+- Evaluate only observable visual evidence.
+- Do not judge attractiveness, facial beauty, skin color, ethnicity, gender, age, or identity.
+- Do not reduce scores simply because the person has a neutral expression.
+- A slightly blurry image should receive 1, not automatically 0.
+- Give 0 only when the factor has a severe quality issue.
+- Do not assume missing visual details.
+- Return JSON matching the provided schema exactly.
+- Include a brief description, visual evidence, confidence, assessmentStatus, and category-specific evidenceCode for every factor.
+- Ratings must be integers: 0, 1, or 2.
+- Never include additional factors or explanatory text outside the JSON.
 
 Set assessmentStatus to assessable only when the image provides evidence for a meaningful
 assessment. Otherwise use insufficient_evidence, evidenceCode=cannot_assess, rating=1, low
