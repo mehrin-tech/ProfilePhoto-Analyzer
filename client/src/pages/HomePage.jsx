@@ -111,13 +111,13 @@ export default function HomePage() {
               event.currentTarget.value = '';
             }}
           />
-       <button
+       {/* <button
   type="button" className="mt-4 rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2"
   onClick={handleReset}
-  disabled={!selectedFile || status === 'analyzing'}
+  disabled={ status === 'analyzing'}
 >
   Reset
-</button>
+</button> */}
 
           {selectedFile && previewUrl ? (
             <ImagePreview
