@@ -52,6 +52,11 @@ export default function HomePage() {
       dispatch(analyzeProfilePhoto(selectedFile));
     }
   }
+  const handleReset = () => {
+  setSelectedFile(null);
+  setPreviewUrl(null);
+  setAnalysisResult(null);
+};
 
   return (
     <div className="mx-auto w-full max-w-6xl">
@@ -101,6 +106,9 @@ export default function HomePage() {
               event.currentTarget.value = '';
             }}
           />
+          <button onClick={handleReset}>
+  Reset
+</button>
 
           {selectedFile && previewUrl ? (
             <ImagePreview
@@ -170,7 +178,9 @@ export default function HomePage() {
               }
               icon={<ArrowRight size={17} aria-hidden="true" />}
               onClick={handleAnalyzeClick}
+             
             >
+              
               {status === 'failed' ? 'Retry Analysis' : 'Analyze Photo'}
             </Button>
           </div>
