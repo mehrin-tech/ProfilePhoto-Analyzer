@@ -52,6 +52,11 @@ export default function HomePage() {
       dispatch(analyzeProfilePhoto(selectedFile));
     }
   }
+  const handleReset = () => {
+  setSelectedFile(null);
+  setPreviewUrl(null);
+  setAnalysisResult(null);
+};
  
 
   return (
@@ -104,7 +109,9 @@ export default function HomePage() {
               event.currentTarget.value = '';
             }}
           />
-        
+        <button onClick={handleReset}>
+  Reset
+</button>
 
           {selectedFile && previewUrl ? (
             <ImagePreview
