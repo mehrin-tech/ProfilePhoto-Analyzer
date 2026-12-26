@@ -60,7 +60,7 @@ export default function HomePage() {
         <div>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3.5 py-2 text-sm font-semibold text-brand-700 shadow-sm">
             <Sparkles size={16} aria-hidden="true" />
-            A thoughtful first impression starts here hellooooooooo
+            A thoughtful first impression starts here 
           </div>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
             Find the Right Photo for Your Dating Profile
@@ -80,7 +80,7 @@ export default function HomePage() {
         <section className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8">
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">
-              Step 1
+              Step 1 hellooooooooo
             </p>
             <h2 className="mt-2 text-xl font-bold tracking-tight text-ink sm:text-2xl">
               Upload your photo
