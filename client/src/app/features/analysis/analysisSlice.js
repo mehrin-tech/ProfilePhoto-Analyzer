@@ -9,6 +9,7 @@ const initialState = {
   status: 'idle',
   selectedFile: null,
   previewUrl: null,
+  analysisResult: null,
   result: null,
   error: null,
 };

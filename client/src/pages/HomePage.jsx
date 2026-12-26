@@ -21,6 +21,8 @@ export default function HomePage() {
   const analysisError = useSelector((state) => state.analysis.error);
   const selectedFile = useSelector((state) => state.analysis.selectedFile);
   const previewUrl = useSelector((state) => state.analysis.previewUrl);
+  const { result, error } =
+  useSelector((state) => state.analysis);
   const fileInputRef = useRef(null);
   const [uploadError, setUploadError] = useState('');
   const [previewError, setPreviewError] = useState('');
@@ -52,12 +54,12 @@ export default function HomePage() {
       dispatch(analyzeProfilePhoto(selectedFile));
     }
   }
-  const handleReset = () => {
-  setSelectedFile(null);
-  setPreviewUrl(null);
-  setAnalysisResult(null);
-};
- 
+
+  const handleReset=()  =>{
+    dispatch(resetAnalysis());
+    setUploadError('');
+    setPreviewError('');
+  }
 
   return (
     <div className="mx-auto w-full max-w-6xl">
@@ -109,7 +111,11 @@ export default function HomePage() {
               event.currentTarget.value = '';
             }}
           />
-        <button onClick={handleReset} className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+       <button
+  type="button"
+  onClick={handleReset}
+  disabled={status === 'analyzing'}
+>
   Reset
 </button>
 
