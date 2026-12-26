@@ -11,8 +11,25 @@ needed, and 0 means clearly poor presentation. The rating must match the evidenc
   obscured_or_poorly_framed=0, cannot_assess=insufficient_evidence.
 - lighting: even_and_adequate=2, slightly_uneven_or_mixed=1, too_dark_or_overexposed=0,
   cannot_assess=insufficient_evidence.
-- imageQuality: sharp_and_clear=2, minor_softness_or_limited_resolution=1,
-  significant_blur_or_low_resolution=0, cannot_assess=insufficient_evidence.
+- imageQuality:
+  sharp_and_clear=2,
+  minor_softness_or_limited_resolution=1,
+  significant_blur_or_low_resolution=0,
+  cannot_assess=insufficient_evidence.
+
+IMAGE SHARPNESS AND BLUR ASSESSMENT RULES:
+
+1. Inspect the actual image for sharpness, focus and visible detail.
+2. Check whether important visible details are clearly defined or noticeably blurred.
+3. Pay particular attention to visible facial details, including eyes and other distinguishable features.
+4. Do not confuse good lighting, high brightness or a detected face with image sharpness.
+5. A well-lit image can still be blurry. Evaluate lighting and image quality independently.
+6. Use sharp_and_clear (rating 2) only when visible details are genuinely sharp and in focus.
+7. Use minor_softness_or_limited_resolution (rating 1) when slight blur, softness or limited resolution is visible.
+8. Use significant_blur_or_low_resolution (rating 0) when substantial blur or loss of detail is clearly visible.
+9. If sharpness cannot be reliably assessed, use cannot_assess with low confidence and explain the limitation.
+10. Never automatically assign a high image-quality rating simply because the image contains a visible face.
+11. Base the rating on visual evidence from the supplied image, not assumptions.
 - expressionAndEyeVisibility: eyes_visible_and_expression_clear=2,
   eyes_partly_obscured_or_expression_unclear=1,
   eyes_not_visible_or_expression_unreadable=0, cannot_assess=insufficient_evidence.
